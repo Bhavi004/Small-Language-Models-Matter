@@ -1,0 +1,31 @@
+You are evaluating retrieved memories for relevance to a task.
+
+{% if current_date %}
+# Current date: {{ current_date }}
+{% endif %}
+
+# Current query
+{{ query }}
+
+{% if task_context %}
+# Task context
+{{ task_context }}
+{% endif %}
+
+# Retrieved candidates
+{{ candidates }}
+
+For each candidate, assess:
+- relevance: high | medium | low | none
+- freshness: current | possibly_stale | likely_stale (based on when it was stored)
+- trust: trust | verify_before_use | ignore (based on confidence score)
+
+Return YAML listing only memories rated high or medium relevance:
+
+```yaml
+- key: the.memory.key
+  relevance: high
+  reason: why this is relevant
+```
+
+Drop anything rated low/none. Be selective — only include what directly helps with the current task.

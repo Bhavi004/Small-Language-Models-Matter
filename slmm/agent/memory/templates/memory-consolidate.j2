@@ -1,0 +1,45 @@
+You are extracting memories from a completed coding task.
+
+{% if current_date %}
+# Current date: {{ current_date }}
+{% endif %}
+
+# Task summary
+{{ task_summary }}
+
+{% if files_touched %}
+# Files touched
+{% for f in files_touched %}- {{ f }}
+{% endfor %}
+{% endif %}
+
+{% if decisions %}
+# Decisions made
+{% for d in decisions %}- {{ d }}
+{% endfor %}
+{% endif %}
+
+{% if outcome %}
+# Outcome
+{{ outcome }}
+{% endif %}
+
+Extract candidate memories as YAML. For each, specify:
+- key: dot-separated identifier (e.g. codebase.auth.uses_jwt, project.test_command)
+- value: the knowledge to store (be concise)
+- store: facts | episodes | procedures | relations
+- action: create | update | merge | discard
+- confidence: 0.0-1.0 (how certain is this)
+- tags: relevant tags
+
+```yaml
+- key: codebase.example.pattern
+  value: "Uses middleware pattern for auth"
+  store: facts
+  action: create
+  confidence: 0.9
+  tags: [auth, middleware]
+```
+
+Only extract genuinely useful knowledge. Skip trivial observations.
+Prefer updating existing keys over creating duplicates.

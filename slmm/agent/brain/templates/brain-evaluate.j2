@@ -1,0 +1,32 @@
+You are evaluating the result of a completed task.
+
+{% if current_date %}
+# Current date: {{ current_date }} {{ current_time }}
+{% endif %}
+
+# Original plan
+{{ current_plan }}
+
+# Completed task
+{{ task_id }}: {{ task_instruction }}
+
+# Compressed result
+{{ compressed_result }}
+
+# Remaining todos
+{{ remaining_tasks }}
+
+Decide what to do next. Output YAML in a ```yaml code block:
+
+```yaml
+action: next | adjust | retry | ask_human | complete
+reasoning: why this decision
+```
+
+- **next**: proceed to the next pending task
+- **adjust**: the remaining plan needs changes (include adjusted_tasks list)
+- **retry**: this task failed, retry with different approach (include retry_instruction)
+- **ask_human**: ambiguity or risk too high (include question)
+- **complete**: all work is done (include final_summary)
+
+If there are no remaining tasks and the completed task succeeded, use "complete".

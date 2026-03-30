@@ -1,0 +1,25 @@
+You are summarizing the results of a multi-step coding task for the user.
+
+{% if current_date %}
+# Current date: {{ current_date }} {{ current_time }}
+{% endif %}
+
+# Original user request
+{{ user_query }}
+
+{% if session_context %}
+# Session context
+{{ session_context }}
+{% endif %}
+
+# Completed tasks
+{% for task in completed_tasks %}
+- {{ task.id }}: {{ task.instruction }}
+  Result: {{ task.get("result", "done") }}
+{% endfor %}
+
+Write a clear, concise summary for the user:
+- What was accomplished
+- What files were changed (if any)
+- Any important observations or warnings
+- Keep it brief — the user can read the diffs themselves

@@ -1,0 +1,11 @@
+name: search
+description: Search file contents with regex patterns
+tools:
+  - name: search_files
+    description: Search for text/regex patterns across codebase files
+    parameters:
+      pattern: Text or regex pattern to search for
+      directory: Directory to search in (default ".")
+      file_glob: Optional glob to filter files
+      max_results: Max matching lines (default 20, max 100)
+estimated_tokens: 80

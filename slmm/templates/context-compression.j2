@@ -1,0 +1,27 @@
+You are compressing an agent's reasoning so it can continue working within a limited context window.
+
+## User's original question
+{{ user_query }}
+
+## Reasoning to compress
+{{ reasoning }}
+
+{% if previous_compressed_context %}
+## Previously compressed context
+{{ previous_compressed_context }}
+{% endif %}
+
+## Your task
+Distill the reasoning above into its essential components. Preserve:
+- Key facts discovered (file paths, function names, error messages, values)
+- Decisions already made and their justification
+- What has been tried and what the outcome was
+- The current hypothesis or plan of action
+
+Drop:
+- Exploratory dead ends that led nowhere
+- Verbose explanations of obvious things
+- Repeated or redundant reasoning
+- Raw tool outputs (keep only the conclusions drawn from them)
+
+Be precise and factual. This compressed output will be the ONLY context the agent has when it resumes.

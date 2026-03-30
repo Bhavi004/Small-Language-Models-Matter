@@ -1,0 +1,6 @@
+{% if memories %}
+# Project memory
+{% for m in memories %}
+- {{ m.key }}: {{ m.value }}{% if m.freshness != "current" %} [{{ m.freshness }}]{% endif %}{% if m.trust != "trust" %} [{{ m.trust }}]{% endif %}
+{% endfor %}
+{% endif %}

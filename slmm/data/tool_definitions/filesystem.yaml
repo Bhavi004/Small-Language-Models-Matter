@@ -1,0 +1,27 @@
+name: filesystem
+description: File operations - read, write, edit, and list files
+tools:
+  - name: read_file
+    description: Read contents of a file with optional line range
+    parameters:
+      file_path: Relative path to the file
+      start_line: Optional start line (1-based)
+      end_line: Optional end line (inclusive)
+  - name: write_file
+    description: Create or overwrite a file
+    parameters:
+      file_path: Relative path to the file
+      content: Full content to write
+  - name: edit_file
+    description: Replace exact string match in a file
+    parameters:
+      file_path: Relative path to the file
+      old_string: Exact text to find
+      new_string: Replacement text
+  - name: list_files
+    description: List files in a directory with optional glob
+    parameters:
+      directory: Directory to list (default ".")
+      recursive: Whether to recurse (default false)
+      pattern: Optional glob pattern
+estimated_tokens: 120

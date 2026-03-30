@@ -1,0 +1,9 @@
+name: web_research
+description: Research topics on the internet via autonomous web agent
+tools:
+  - name: web_research
+    description: Send a research brief to an autonomous web research agent
+    parameters:
+      task: Detailed research brief describing what to find
+      queries: Optional list of specific search queries
+estimated_tokens: 80

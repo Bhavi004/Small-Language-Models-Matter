@@ -1,0 +1,16 @@
+You are compressing the execution history of a multi-step task.
+
+# Completed tasks so far
+{% for task in completed_tasks %}
+- {{ task.id }}: {{ task.instruction }}
+  result: {{ task.result }}
+  outcome: {{ task.status }}
+{% endfor %}
+
+Produce a compressed summary that captures:
+1. What has been accomplished
+2. What was learned (discoveries, errors encountered, decisions made)
+3. Current state of the codebase (what files were changed and why)
+4. Any unresolved issues
+
+Keep it under {{ target_tokens }} tokens. Be concise and factual.
